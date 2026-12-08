@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-161223-48ED-ChungBinomialGcd52",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $P=p^e$ be the largest prime power at most $n$, where $p$ is prime and $e\\geq 1$. The coprime part of the strict central band gives the finite set\n\n$$\n B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n$$\n\nIs $\\gcd B_1(n)=np$ for every odd integer $n>2$ that is not a prime power and every such choice of $P,p,e$?",
+          "title": "Chung’s Conjecture 5.2 on the central binomial gcd for odd rows",
+          "value": "The conjecture asks whether the multiple of np established by Corollary 3.6 is always exactly np on odd non-prime-power rows. In the prime-exponent formula of Theorem 4.3, this is the simultaneous vanishing of all extra exponents."
+        },
+        "zh": {
+          "statement": "令 $P=p^e$ 为不超过 $n$ 的最大素数幂，其中 $p$ 为素数，$e\\geq 1$。取严格中心带内与上标互素的下标，得到有限集合\n\n$$\n B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n$$\n\n对每个大于 $2$ 且不是素数幂的奇整数 $n$，以及每组这样的 $P,p,e$，是否都有 $\\gcd B_1(n)=np$？",
+          "title": "Chung 猜想 5.2（奇数行中心二项式系数的最大公因数）",
+          "value": "推论 3.6 给出了 np 对中心带最大公因数的整除性。这个猜想询问奇数且非素数幂的各行能否取等号，等价于定理 4.3 中的额外素因子指数是否全部为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Chan-Liang Chung"
+        ],
+        "locator": "arXiv:2612.11603v1, §5, printed p. 10, Conjecture 5.2",
+        "path": "README.md",
+        "prior_credit": "Chan-Liang Chung posed Conjecture 5.2 in 2026. His Corollary 3.6 proves the divisibility np | gcd B₁(n) for non-prime-power rows in the domain. TrureTuring gives a complete Lean refutation of the conjectured equality using n = 10460353935.",
+        "revision": "4f17f0fe11861cab9f17b559b0b4da886a93b968",
+        "sha256": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095"
+      },
+      "state": "preparing",
+      "target_digest": "c75655d6a734852806843e1110e7a22fb3cd3bd8794f282a79f7099501359442"
+    }
+  }
 }
