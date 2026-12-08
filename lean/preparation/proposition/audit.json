@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints n−P and P are excluded. The range filter is redundant under these bounds. For P ≤ n, the natural subtraction n−P is exact. Section 1 assigns gcd 0 to the empty set, as does the finite gcd in Lean.",
+      "clause": "largest-prime-power",
+      "conclusion": "Every eligible prime power q^f is at most P.",
+      "definitions": "A prime base p and positive e satisfy P = p^e ≤ n.",
+      "dependencies": "Section 1, printed pp. 2–3, supplies the prime power characterization, strict central band, coprime coefficient set and empty gcd convention. The frozen target uses Mathlib definitions for prime powers, coprimality, binomial coefficients and finite gcd.",
+      "hypotheses": "The row lies in the conjecture domain, which ensures n ≥ 2.",
+      "nonvacuity": "For each n ≥ 2 the finite set of prime powers at most n contains 2, so a maximum exists. Its prime base and positive exponent are unique by prime factorization. For example, n = 15 is an eligible odd row, its largest prime power is 13, and k = 4 is an admissible index.",
+      "quantifiers": "For every maximal triple P,p,e, and every eligible competing q,f.",
+      "scope_and_credit": "Chan-Liang Chung proposed the full odd-row conjecture in arXiv:2612.11603v1, §5, printed p. 10, on 7 December 2026. Corollary 3.6 establishes the divisibility np | gcd B₁(n). TrureTuring refutes the equality at n = 10460353935 in the fixed ChungCentralBinomialGcdRefutation.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints n−P and P are excluded. The range filter is redundant under these bounds. For P ≤ n, the natural subtraction n−P is exact. Section 1 assigns gcd 0 to the empty set, as does the finite gcd in Lean.",
+      "clause": "coprime-central-band",
+      "conclusion": "The finite set is B₁(n) with the §1 gcd convention.",
+      "definitions": "The finite image under Nat.choose n is the coefficient set, and gcd id takes the gcd of that set.",
+      "dependencies": "Section 1, printed pp. 2–3, supplies the prime power characterization, strict central band, coprime coefficient set and empty gcd convention. The frozen target uses Mathlib definitions for prime powers, coprimality, binomial coefficients and finite gcd.",
+      "hypotheses": "Use the maximal P ≤ n and both strict endpoints.",
+      "nonvacuity": "For each n ≥ 2 the finite set of prime powers at most n contains 2, so a maximum exists. Its prime base and positive exponent are unique by prime factorization. For example, n = 15 is an eligible odd row, its largest prime power is 13, and k = 4 is an admissible index.",
+      "quantifiers": "All admissible integer indices k, equivalently natural indices in Finset.range (n + 1).",
+      "scope_and_credit": "Chan-Liang Chung proposed the full odd-row conjecture in arXiv:2612.11603v1, §5, printed p. 10, on 7 December 2026. Corollary 3.6 establishes the divisibility np | gcd B₁(n). TrureTuring refutes the equality at n = 10460353935 in the fixed ChungCentralBinomialGcdRefutation.result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints n−P and P are excluded. The range filter is redundant under these bounds. For P ≤ n, the natural subtraction n−P is exact. Section 1 assigns gcd 0 to the empty set, as does the finite gcd in Lean.",
+      "clause": "odd-non-prime-power-equality",
+      "conclusion": "The natural gcd of the coprime central coefficients is the product n * p, where p belongs to the maximal triple.",
+      "definitions": "Use B₁(n) from the central band and p from the maximal prime power.",
+      "dependencies": "Section 1, printed pp. 2–3, supplies the prime power characterization, strict central band, coprime coefficient set and empty gcd convention. The frozen target uses Mathlib definitions for prime powers, coprimality, binomial coefficients and finite gcd.",
+      "hypotheses": "2 < n, Odd n and ¬ IsPrimePow n.",
+      "nonvacuity": "For each n ≥ 2 the finite set of prime powers at most n contains 2, so a maximum exists. Its prime base and positive exponent are unique by prime factorization. For example, n = 15 is an eligible odd row, its largest prime power is 13, and k = 4 is an admissible index.",
+      "quantifiers": "Every eligible n and every triple P,p,e satisfying maximality.",
+      "scope_and_credit": "Chan-Liang Chung proposed the full odd-row conjecture in arXiv:2612.11603v1, §5, printed p. 10, on 7 December 2026. Corollary 3.6 establishes the divisibility np | gcd B₁(n). TrureTuring refutes the equality at n = 10460353935 in the fixed ChungCentralBinomialGcdRefutation.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1667d5e0e00e75990d84a43e21bc2d169733398f486c48dfaf0fa9740cc75492",
+  "repository": "lean4human/L4H-20261208-161223-48ED-ChungBinomialGcd52",
+  "reviewer_operation": "site-review-FKz0lRuQ1lTe6NMKyMAE-NYDvzhDL7_J2pq7vFWvQ3U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For every odd integer n > 2 that is not a prime power, gcd B₁(n) = np. Writing P = p^e for the largest prime power at most n, §1 gives b(n) = n−P and n−b(n) = P. The filtered finite image consists of the coefficients choose n k with n−P < k < P and gcd(n,k) = 1. Prime factorization makes the triple unique. Natural-number subtraction agrees with the paper on P ≤ n, and the strict band implies that every integer index lies in the natural finset range. Taking the finite image gives the coefficient set B₁(n). Both endpoints n−P and P are excluded. The range filter is redundant under these bounds. For P ≤ n, the natural subtraction n−P is exact. Section 1 assigns gcd 0 to the empty set, as does the finite gcd in Lean. For each n ≥ 2 the finite set of prime powers at most n contains 2, so a maximum exists. Its prime base and positive exponent are unique by prime factorization. For example, n = 15 is an eligible odd row, its largest prime power is 13, and k = 4 is an admissible index. This verifies the complete quantifiers and conclusion of Conjecture 5.2. The other numbered conjectures and the three even-row questions concern separate assertions.",
+  "source_digest": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095",
+  "target_id": "proposition"
+}

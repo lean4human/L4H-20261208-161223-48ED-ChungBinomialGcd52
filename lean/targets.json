@@ -24,6 +24,30 @@
           "value": "推论 3.6 给出了 np 对中心带最大公因数的整除性。这个猜想询问奇数且非素数幂的各行能否取等号，等价于定理 4.3 中的额外素因子指数是否全部为零。"
         }
       },
+      "review": {
+        "boundary_cases": "Both endpoints n−P and P are excluded. The range filter is redundant under these bounds. For P ≤ n, the natural subtraction n−P is exact. Section 1 assigns gcd 0 to the empty set, as does the finite gcd in Lean.",
+        "correspondence": {
+          "conclusion": "The natural gcd of the coprime central coefficients is the product n * p, where p belongs to the maximal triple.",
+          "correspondence": "Prime factorization makes the triple unique. Natural-number subtraction agrees with the paper on P ≤ n, and the strict band implies that every integer index lies in the natural finset range. Taking the finite image gives the coefficient set B₁(n).",
+          "definitions": "Writing P = p^e for the largest prime power at most n, §1 gives b(n) = n−P and n−b(n) = P. The filtered finite image consists of the coefficients choose n k with n−P < k < P and gcd(n,k) = 1.",
+          "hypotheses": "The row is odd, exceeds 2, and is not a prime power. Maximality quantifies over all prime bases q and positive exponents f such that q^f ≤ n.",
+          "reviewer": "site-review-FKz0lRuQ1lTe6NMKyMAE-NYDvzhDL7_J2pq7vFWvQ3U",
+          "scope": "Chan-Liang Chung proposed the full odd-row conjecture in arXiv:2612.11603v1, §5, printed p. 10, on 7 December 2026. Corollary 3.6 establishes the divisibility np | gcd B₁(n). TrureTuring refutes the equality at n = 10460353935 in the fixed ChungCentralBinomialGcdRefutation.result.",
+          "source_statement": "For every odd integer n > 2 that is not a prime power, gcd B₁(n) = np."
+        },
+        "dependencies": "Section 1, printed pp. 2–3, supplies the prime power characterization, strict central band, coprime coefficient set and empty gcd convention. The frozen target uses Mathlib definitions for prime powers, coprimality, binomial coefficients and finite gcd.",
+        "domains": "The row n ranges over integers greater than 2 and hence over the corresponding natural numbers. The prime bases and positive exponents are natural numbers. The strict central bounds force 0 < k < n.",
+        "evidence": {
+          "audit_sha256": "a087f7ecef32fdba59008449752767e1c4c8f337ef481bdf535d7590581b07f7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1667d5e0e00e75990d84a43e21bc2d169733398f486c48dfaf0fa9740cc75492"
+        },
+        "nonvacuity": "For each n ≥ 2 the finite set of prime powers at most n contains 2, so a maximum exists. Its prime base and positive exponent are unique by prime factorization. For example, n = 15 is an eligible odd row, its largest prime power is 13, and k = 4 is an admissible index.",
+        "preparer": "site-publication-4f17f0fe11861cab9f17b559b0b4da886a93b968",
+        "reviewer": "site-review-FKz0lRuQ1lTe6NMKyMAE-NYDvzhDL7_J2pq7vFWvQ3U",
+        "source_sha256": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095",
+        "target_digest": "c75655d6a734852806843e1110e7a22fb3cd3bd8794f282a79f7099501359442"
+      },
       "source": {
         "authors": [
           "Chan-Liang Chung"
@@ -34,7 +58,7 @@
         "revision": "4f17f0fe11861cab9f17b559b0b4da886a93b968",
         "sha256": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c75655d6a734852806843e1110e7a22fb3cd3bd8794f282a79f7099501359442"
     }
   }
