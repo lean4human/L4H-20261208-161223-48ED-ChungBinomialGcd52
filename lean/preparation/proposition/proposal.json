@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P=p^e$ be the largest prime power at most $n$, where $p$ is prime and $e\\geq 1$.",
+      "id": "largest-prime-power",
+      "lean_fragment": "∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n$$",
+      "id": "coprime-central-band",
+      "lean_fragment": "n - P < k ∧ k < P ∧ n.Coprime k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\gcd B_1(n)=np$ for every odd integer $n>2$ that is not a prime power and every such choice of $P,p,e$?",
+      "id": "odd-non-prime-power-equality",
+      "lean_fragment": "(chungCentralCoprimeBinomials n P).gcd id = n * p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4f17f0fe11861cab9f17b559b0b4da886a93b968",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target defines the maximal prime power and the strict central coprime coefficient set and expresses the original equality over all odd non-prime-power rows greater than 2.",
+      "credit": "Chan-Liang Chung proposed the full odd-row conjecture in arXiv:2612.11603v1, §5, printed p. 10, on 7 December 2026. Corollary 3.6 establishes the divisibility np | gcd B₁(n). TrureTuring refutes the equality at n = 10460353935 in the fixed ChungCentralBinomialGcdRefutation.result.",
+      "motivation": "Corollary 3.6 makes np a divisor of the central coprime binomial gcd. Conjecture 5.2 asks whether equality holds on every eligible odd row.",
+      "statement": "Let $P=p^e$ be the largest prime power at most $n$, where $p$ is prime and $e\\geq 1$. The coprime part of the strict central band gives the finite set\n\n$$\n B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n$$\n\nIs $\\gcd B_1(n)=np$ for every odd integer $n>2$ that is not a prime power and every such choice of $P,p,e$?",
+      "title": "Chung’s Conjecture 5.2 on the central binomial gcd for odd rows"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标显式定义最大素数幂和严格中心带内与 n 互素的下标所对应的二项式系数集合，并陈述原文对大于 2 的奇数非素数幂行所要求的等式。",
+      "credit": "Chan-Liang Chung 在 2026 年 12 月 7 日的 arXiv:2612.11603v1 第 5 节第 10 页提出猜想 5.2。TrureTuring 的固定 Lean 声明 ChungCentralBinomialGcdRefutation.result 以 n = 10460353935 否证该猜想。",
+      "motivation": "推论 3.6 证明 np 整除中心带互素下标处二项式系数的最大公因数。猜想 5.2 询问每个符合条件的奇数行是否取等号。",
+      "statement": "令 $P=p^e$ 为不超过 $n$ 的最大素数幂，其中 $p$ 为素数，$e\\geq 1$。取严格中心带内与上标互素的下标，得到有限集合\n\n$$\n B_1(n)=\\left\\{\\binom{n}{k}: k\\in\\mathbb Z,\\ n-P<k<P,\\ \\gcd(n,k)=1\\right\\}.\n$$\n\n对每个大于 $2$ 且不是素数幂的奇整数 $n$，以及每组这样的 $P,p,e$，是否都有 $\\gcd B_1(n)=np$？",
+      "title": "Chung 猜想 5.2（奇数行中心二项式系数的最大公因数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-161223-48ED-ChungBinomialGcd52",
+  "review_scope": {
+    "boundary_cases": "Both endpoints n−P and P are excluded. The range filter is redundant under these bounds. For P ≤ n, the natural subtraction n−P is exact. Section 1 assigns gcd 0 to the empty set, as does the finite gcd in Lean.",
+    "correspondence": {
+      "conclusion": "The natural gcd of the coprime central coefficients is the product n * p, where p belongs to the maximal triple.",
+      "correspondence": "Prime factorization makes the triple unique. Natural-number subtraction agrees with the paper on P ≤ n, and the strict band implies that every integer index lies in the natural finset range. Taking the finite image gives the coefficient set B₁(n).",
+      "definitions": "Writing P = p^e for the largest prime power at most n, §1 gives b(n) = n−P and n−b(n) = P. The filtered finite image consists of the coefficients choose n k with n−P < k < P and gcd(n,k) = 1.",
+      "hypotheses": "The row is odd, exceeds 2, and is not a prime power. Maximality quantifies over all prime bases q and positive exponents f such that q^f ≤ n.",
+      "reviewer": "site-review-FKz0lRuQ1lTe6NMKyMAE-NYDvzhDL7_J2pq7vFWvQ3U",
+      "scope": "Chan-Liang Chung proposed the full odd-row conjecture in arXiv:2612.11603v1, §5, printed p. 10, on 7 December 2026. Corollary 3.6 establishes the divisibility np | gcd B₁(n). TrureTuring refutes the equality at n = 10460353935 in the fixed ChungCentralBinomialGcdRefutation.result.",
+      "source_statement": "For every odd integer n > 2 that is not a prime power, gcd B₁(n) = np."
+    },
+    "dependencies": "Section 1, printed pp. 2–3, supplies the prime power characterization, strict central band, coprime coefficient set and empty gcd convention. The frozen target uses Mathlib definitions for prime powers, coprimality, binomial coefficients and finite gcd.",
+    "domains": "The row n ranges over integers greater than 2 and hence over the corresponding natural numbers. The prime bases and positive exponents are natural numbers. The strict central bounds force 0 < k < n.",
+    "nonvacuity": "For each n ≥ 2 the finite set of prime powers at most n contains 2, so a maximum exists. Its prime base and positive exponent are unique by prime factorization. For example, n = 15 is an eligible odd row, its largest prime power is 13, and k = 4 is an admissible index.",
+    "preparer": "site-publication-4f17f0fe11861cab9f17b559b0b4da886a93b968",
+    "reviewer": "site-review-FKz0lRuQ1lTe6NMKyMAE-NYDvzhDL7_J2pq7vFWvQ3U",
+    "source_sha256": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095",
+    "target_digest": "c75655d6a734852806843e1110e7a22fb3cd3bd8794f282a79f7099501359442"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Chan-Liang Chung"
+    ],
+    "locator": "arXiv:2612.11603v1, §5, printed p. 10, Conjecture 5.2",
+    "path": "README.md",
+    "prior_credit": "Chan-Liang Chung posed Conjecture 5.2 in 2026. His Corollary 3.6 proves the divisibility np | gcd B₁(n) for non-prime-power rows in the domain. TrureTuring gives a complete Lean refutation of the conjectured equality using n = 10460353935.",
+    "revision": "4f17f0fe11861cab9f17b559b0b4da886a93b968",
+    "sha256": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095"
+  },
+  "source_digest": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095",
+  "sources": {
+    "README.md": {
+      "sha256": "bf82ea6eca0d8de080d2adfe5c9d3b796bb1623fe1bfe78482ba4f39e56f9095"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A largest prime power at most `n`, together with its prime base and positive exponent. -/\ndef chungMaxPrimePower (n P p e : ℕ) : Prop :=\n  p.Prime ∧ 0 < e ∧ P = p ^ e ∧ P ≤ n ∧\n    ∀ q f : ℕ, q.Prime → 0 < f → q ^ f ≤ n → q ^ f ≤ P\n\n/-- The binomial coefficients at coprime indices in the strict central band. -/\ndef chungCentralCoprimeBinomials (n P : ℕ) : Finset ℕ :=\n  ((Finset.range (n + 1)).filter fun k =>\n    n - P < k ∧ k < P ∧ n.Coprime k).image (Nat.choose n)\n\n/-- Chung, arXiv:2612.11603v1, Conjecture 5.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 < n → Odd n → ¬ IsPrimePow n →\n    ∀ P p e : ℕ, chungMaxPrimePower n P p e →\n      (chungCentralCoprimeBinomials n P).gcd id = n * p\n",
+    "state": "preparing",
+    "target_digest": "c75655d6a734852806843e1110e7a22fb3cd3bd8794f282a79f7099501359442"
+  },
+  "target_id": "proposition"
+}
